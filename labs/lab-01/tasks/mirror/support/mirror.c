@@ -8,6 +8,13 @@
 
 void mirror(char *s)
 {
-	/* TODO */
-	(void) s;
+	int len = strlen(s);
+	int i, index;
+	char tmp;
+	for(i = 0; i < (len >> 1); i++)
+	{ 	index = len - i - 1;
+		tmp = *(s+i);
+		*(s+i)=*(s+index);
+		*(s+index) = tmp;
+	}
 }
