@@ -7,40 +7,48 @@
 
 void print_chars(void)
 {
-	/**
-	 * TODO: Implement function
-	 */
-	(void) v;
+	unsigned char *ptr = (unsigned char*)&v;
+	int len = sizeof(v) / sizeof(unsigned char*);
+	for(int i = 0; i < len; i++) {
+		printf("%p : 0x%x\n", ptr, *ptr);
+		ptr++;
+	}
 
 	printf("-------------------------------\n");
 }
 
 void print_shorts(void)
 {
-	/**
-	 * TODO: Implement function
-	 */
-	(void) v;
-
+        unsigned short *ptr = (unsigned short*)&v;
+        int len = sizeof(v) / sizeof(unsigned short*);
+        for(int i = 0; i < len; i++) {
+                printf("%p : 0x%x\n", ptr, *ptr);
+                ptr++;
+        }
 	printf("-------------------------------\n");
 }
 
 void print_ints(void)
 {
-	/**
-	 * TODO: Implement function
-	 */
-	(void) v;
+        unsigned int *ptr = (unsigned int*)&v;
+        int len = sizeof(v) / sizeof(unsigned int*);
+        for(int i = 0; i < len; i++) {
+                printf("%p : 0x%x\n", ptr, *ptr);
+                ptr++;
+        }
+
 
 	printf("-------------------------------\n");
 }
 
 void print_long_longs(void)
 {
-	/**
-	 * TODO: Implement function
-	 */
-	(void) v;
+        unsigned long long *ptr = (unsigned long long*)&v;
+        int len = sizeof(v) / sizeof(unsigned long long*);
+        for(int i = 0; i < len; i++) {
+                printf("%p : 0x%x\n", ptr, *ptr);
+                ptr++;
+        }
 
 	printf("-------------------------------\n");
 }

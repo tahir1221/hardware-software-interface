@@ -8,12 +8,11 @@
 
 char *delete_first(char *s, char *pattern)
 {
-	/**
-	 * TODO: Implement this function
-	 */
-
-	(void) s;
-	(void) pattern;
-
-	return NULL;
+	char *app = strstr(s, pattern);
+	int before =  app - s;
+	int removelen = strlen(pattern);
+	char *newstr = malloc(strlen(s) - removelen + 1);
+	strncpy(newstr, s, before);
+        strcpy(newstr + before, app + removelen);
+	return newstr;
 }
