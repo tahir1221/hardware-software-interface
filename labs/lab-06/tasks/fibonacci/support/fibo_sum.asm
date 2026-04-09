@@ -23,6 +23,21 @@ main:
 
     ; Use the loop instruction
 
+    xor r8, r8
+    xor r9, r9
+    xor rax, rax
+    xor rbx, rbx
+    inc rax
+    mov rcx, [N]
+    dec rcx
+my_loop:
+    add r8, rax
+    mov r9, rbx
+    mov rbx, rax
+    add rax, r9
+    loop my_loop
+
+    mov rax, r8
     mov rdi, sum_print_format
     mov rsi, [N]
     mov rdx, rax
