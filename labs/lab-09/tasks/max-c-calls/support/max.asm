@@ -12,17 +12,18 @@ get_max:
     mov  rbp, rsp
 
     ; initialize EAX with the first value as currently known maximum
-    mov eax, [rdi]
-
+    mov eax, dword [rdi]
+    mov dword [rdx], eax
     ; initialize RCX as loop counter for remaining elements
     mov rcx, rsi
     dec rcx
 
     ; loop over remaining array elements
 compare:
-    cmp eax, [rdi + 4*rcx]
+    cmp eax, dword [rdi + 4*rcx]
     jge check_end
-    mov eax, [rdi + 4*rcx]
+    mov eax, dword [rdi + 4*rcx]
+    mov dword [rdx], ecx
 check_end:
     loop compare
 
