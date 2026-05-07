@@ -7,7 +7,10 @@ section .data
     arr: dd 19, 7, 129, 87, 54, 218, 67, 12, 19, 99
     len: equ $-arr
 
-    fmt: db "max: %u", 10, 0
+    fmt: db "max: %u at pos : %d", 10, 0
+section .bss
+
+	pos: resb 1
 
 section .text
 
@@ -22,6 +25,7 @@ main:
     mov rsi, len
     shr rsi, 2
 
+    mov rdx, pos
     mov rdi, arr
     call get_max
 
@@ -29,6 +33,7 @@ main:
     ; NOTE: RAX holds the return value of get_max()
     mov rdi, fmt
     mov rsi, rax
+    mov edx, dword [pos]
     call printf
 
     ; set exit code 0 (in main)
