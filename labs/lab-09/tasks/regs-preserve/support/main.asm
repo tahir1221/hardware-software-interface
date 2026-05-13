@@ -21,19 +21,21 @@ print_reverse_array:
 
     ; save RBX in callee
     push rbx
-
+    mov rdi, myarray
+    mov rsi, myarray_len
     ; store copy of RDI; initialize counter register
     mov rbx, rdi
     mov rcx, rsi
 
 next:
     ; TODO1: uncomment the following two lines
-    ; push rcx
     xor rax, rax
+    push rcx
+
     mov esi, [rbx + 4*rcx - 4]
     mov rdi, format_string
     call printf
-    ; pop rcx
+    pop rcx
     loop next
 
     xor rax, rax
@@ -55,7 +57,9 @@ main:
     mov rsi, myarray_len
 
     ; TODO2: Uncomment this function call
-    ; call double_array
+    mov rdi, myarray
+    mov rsi, myarray_len
+    call double_array
 
     call print_reverse_array
 
